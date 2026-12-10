@@ -1,0 +1,6 @@
+pyyaml>=6.0
+gradio>=4.0.0
+
+# Không bắt buộc:
+# llama-cpp-python   chạy model ngay trong Python thay cho llama-server
+# presidio-analyzer  nhận diện thêm thông tin cá nhân (tiếng Anh) ở lớp lọc

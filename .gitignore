@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+/logs/
+/memory/
+/sandbox/
+/models/
+/llama.cpp/
+*.gguf
+*.db

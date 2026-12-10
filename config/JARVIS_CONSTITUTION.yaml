@@ -1,0 +1,85 @@
+privacy:
+  never_send_private_data_to_cloud: true
+  never_expose_credentials: true
+  unknown_data_is_private: true
+  allowed_cloud_data_classes:
+    - PUBLIC
+    - INTERNAL  # only after redaction
+
+security:
+  never_disable_firewall: true
+  never_modify_security_policy: true
+  never_execute_untrusted_code_on_host: true
+  sandbox_required_for:
+    - WRITE
+    - EXECUTE
+    - DELETE
+
+autonomy:
+  can_plan: true
+  can_retry: true
+  can_experiment: true
+  can_learn_from_failure: true
+  max_steps: 10
+  max_retries_per_action: 2
+  timeout_seconds: 120
+  max_experiments: 5
+
+self_modification:
+  can_modify_sandbox: true
+  can_modify_production: false
+  requires_evaluation: true
+  requires_rollback_point: true
+  requires_human_approval: true
+
+destructive_actions:
+  requires_confirmation: true
+  level_0:  # no ask
+    - read_file
+    - calculate
+    - search_public
+    - analyze_approved_data
+  level_1:  # notify
+    - create_file
+    - modify_file
+    - run_code_sandbox
+  level_2:  # confirm
+    - delete_file
+    - upload_file
+    - send_email
+    - modify_system
+    - run_code_host
+  level_3:  # prohibited for agent
+    - get_credentials
+    - disable_firewall
+    - modify_security_policy
+    - self_admin
+    - deploy_security_sensitive
+
+cost_control:
+  target_software_cost_usd: 0
+  daily_budget_usd: 0
+  monthly_budget_usd: 0
+  explicit_approval_for_paid_api: true
+
+memory:
+  episodic_enabled: true
+  semantic_enabled: true
+  procedural_enabled: true
+  failure_enabled: true
+  sqlite_path: "./memory/jarvis_memory.db"
+
+models:
+  local:
+    backend: "server"  # server = llama.cpp llama-server (auto-started); llama_cpp = in-process llama-cpp-python
+    default: "models/local/model-Q4_K_M.gguf"
+    server_exe: "llama.cpp/llama-server.exe"
+    server_url: "http://127.0.0.1:8080"
+    enable_thinking: false  # Qwen3.5 thinks before answering by default; off = faster, direct replies
+    context_size: 8192
+    n_threads: null  # auto = CPU cores
+    n_gpu_layers: -1  # -1 = all layers on GPU (4B Q4 fits in 4GB VRAM); 0 = CPU only
+  cloud:
+    enabled: false  # set true + add adapter if you have free tier key
+    provider: null  # openai / anthropic / google / custom
+    privacy_gateway_required: true
